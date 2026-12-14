@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/wordListFragment">
+
+    <!-- 1. 单词主列表页面（起始页） -->
+    <fragment
+        android:id="@+id/wordListFragment"
+        android:name="com.example.wordlearning.WordListFragment"
+        android:label="Word Learning"
+        tools:layout="@layout/fragment_word_list">
+
+        <action
+            android:id="@+id/action_wordListFragment_to_wordDetailsFragment"
+            app:destination="@id/wordDetailsFragment" />
+
+        <action
+            android:id="@+id/action_wordListFragment_to_addEditWordFragment"
+            app:destination="@id/addEditWordFragment" />
+    </fragment>
+
+    <!-- 2. 单词详情页面 -->
+    <fragment
+        android:id="@+id/wordDetailsFragment"
+        android:name="com.example.wordlearning.WordDetailsFragment"
+        android:label="Word Details"
+        tools:layout="@layout/fragment_word_details">
+
+        <argument
+            android:name="wordId"
+            app:argType="integer" />
+
+        <action
+            android:id="@+id/action_wordDetailsFragment_to_addEditWordFragment"
+            app:destination="@id/addEditWordFragment" />
+    </fragment>
+
+    <!-- 3. 新增 / 编辑单词页面 -->
+    <fragment
+        android:id="@+id/addEditWordFragment"
+        android:name="com.example.wordlearning.AddEditWordFragment"
+        android:label="Add or Edit Word"
+        tools:layout="@layout/fragment_add_edit_word">
+
+        <!-- 默认 -1 表示新增，大于 0 表示编辑 -->
+        <argument
+            android:name="wordId"
+            android:defaultValue="-1"
+            app:argType="integer" />
+    </fragment>
+
+</navigation>

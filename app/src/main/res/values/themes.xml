@@ -1,9 +1,30 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.WordLearningAPP" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 全局应用主题（基于 Material3 Light） -->
+    <style name="Theme.WordLearning" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/sky_blue_primary</item>
+        <item name="colorPrimaryDark">@color/sky_blue_dark</item>
+        <item name="colorPrimaryContainer">@color/sky_blue_container</item>
+        <item name="colorOnPrimary">@color/surface_white</item>
+        <item name="colorSecondary">@color/teal_accent</item>
+        <item name="android:windowBackground">@color/background_light</item>
+        <item name="android:statusBarColor">@color/sky_blue_dark</item>
     </style>
 
-    <style name="Theme.WordLearningAPP" parent="Base.Theme.WordLearningAPP" />
+    <!-- 统一圆角卡片样式（供单词列表 Item 与详情卡片复用） -->
+    <style name="Widget.WordLearning.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/surface_white</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">2dp</item>
+        <item name="contentPadding">16dp</item>
+    </style>
+
+    <!-- 统一圆角主按钮样式 -->
+    <style name="Widget.WordLearning.Button" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/sky_blue_primary</item>
+        <item name="android:textColor">@color/surface_white</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
 </resources>
