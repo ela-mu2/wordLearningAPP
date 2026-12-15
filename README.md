@@ -11,7 +11,7 @@
 
 ## 📖 项目简介
 
-**Word Learning APP** 旨在为学生与 Android 初学者提供一个结构清晰、代码规范且易于维护的单词记诵与管理工具。应用采用轻量化架构与平铺包目录设计，完整实现了完整的 **Room 数据库四件套架构（Entity, DAO, Database, Repository）**，完美支持单词的本地持久化增删改查、关键字搜索、学习状态切换与安全页面导航。
+**Word Learning APP** 旨在为学生与 Android 初学者提供一个结构清晰、代码规范且易于维护的单词记诵与管理工具。应用采用轻量化分包架构，完整实现了 **Room 数据库四件套架构（Entity, DAO, Database, Repository）**，完美支持单词的本地持久化增删改查、关键字搜索、学习状态切换与安全页面导航。
 
 ---
 
@@ -42,57 +42,55 @@
 
 ## 📂 项目目录结构
 
-项目遵循平铺简洁规范，所有 Kotlin 源码类统一存放在 `com.example.wordlearning` 根包下：
+应用按照团队分工职责划分包路径与模块结构：
 
 ```text
-com.example.wordlearning/
-├── MainActivity.kt               # 主 Activity，挂载 NavHostFragment 并处理安全边距 (WindowInsets)
-├── WordListFragment.kt           # 单词主列表 Fragment（搜索、筛选、RecyclerView 展示、FAB 导航）
-├── WordDetailsFragment.kt         # 单词详情 Fragment（详细释义展示、切换完成状态、编辑/删除）
-├── AddEditWordFragment.kt        # 新增/编辑单词 Fragment（表单输入、非空校验、数据保存）
-├── WordAdapter.kt                # 单词列表 RecyclerView 适配器
-├── WordEntity.kt                 # [Room 四件套 1] 单词数据表实体类 (Entity)
-├── WordDao.kt                    # [Room 四件套 2] 单词数据访问接口 (DAO)
-├── WordDatabase.kt               # [Room 四件套 3] 单词 Room 数据库单例 (Database)
-├── WordRepository.kt             # [Room 四件套 4] 单词数据仓库中介类 (Repository)
-└── ViewExtensions.kt             # View/Fragment/Context 扩展工具函数（防连击、确认弹窗、Toast）
-
-res/
-├── layout/
-│   ├── activity_main.xml         # 主容器布局 (FragmentContainerView)
-│   ├── fragment_word_list.xml    # 单词列表页布局（SearchBar + ChipGroup + RecyclerView + FAB）
-│   ├── fragment_word_details.xml # 单词详情页布局（Toolbar + Detail Card + 操作按钮组）
-│   ├── fragment_add_edit_word.xml# 新增/编辑页布局（Toolbar + TextInputLayout 独立输入框）
-│   └── item_word.xml             # 列表单项卡片布局 (MaterialCardView)
-├── navigation/
-│   └── nav_graph.xml             # 全局导航图定义与 Safe Args 传参声明
-└── values/
-    ├── colors.xml                # 主主题配色（清新天蓝、辅助状态色）
-    ├── strings.xml               # 字符串资源
-    └── themes.xml                # Material3 轻量主主题样式
+app/src/main/
+├── java/com/example/wordlearning/
+│   ├── data/                         # 【成员 A 负责】Room 数据库与数据源
+│   │   ├── WordEntity.kt             # 数据表结构 (@Entity)
+│   │   ├── WordDao.kt                # 数据库操作接口 (@Dao)
+│   │   ├── WordDatabase.kt           # Room 数据库单例
+│   │   └── WordRepository.kt         # 数据仓库（对外提供统一 CRUD 与查询）
+│   ├── ui/
+│   │   ├── list/                     # 【成员 B & C 负责】主列表页
+│   │   │   ├── WordListFragment.kt   # 列表、Tab切换、搜索、排序逻辑
+│   │   │   └── WordAdapter.kt        # RecyclerView 适配器 + DiffUtil
+│   │   ├── details/                  # 【成员 D 负责】详情页
+│   │   │   └── WordDetailsFragment.kt
+│   │   └── form/                     # 【成员 D 负责】新增/编辑共用页
+│   │       └── AddEditWordFragment.kt
+│   ├── utils/                        # 【成员 A 负责】DRY 工具与高阶函数
+│   │   └── ViewExtensions.kt         # 弹窗封装、高阶函数回调、防抖点击
+│   └── MainActivity.kt               # 【成员 A 负责】承载 NavHostFragment
+└── res/
+    ├── layout/
+    │   ├── activity_main.xml         # 【成员 A】导航容器
+    │   ├── fragment_word_list.xml    # 【成员 B & C】搜索栏 + 列表 + 空状态 + 底部Tab + FAB
+    │   ├── item_word.xml             # 【成员 B】单条单词卡片
+    │   ├── fragment_word_details.xml # 【成员 D】单词详情界面
+    │   └── fragment_add_edit_word.xml# 【成员 D】新增/编辑表单界面
+    └── navigation/
+        └── nav_graph.xml             # 【成员 A】全应用页面跳转与 Safe Args 传参
 ```
 
 ---
 
-## 📱 核心功能模块
+## 📱 核心功能分工与模块说明
 
-### 1. 单词主列表 (`WordListFragment`)
-- **展示与卡片样式**：使用 `RecyclerView` + `MaterialCardView` 展示单词标题、中文释义、同义词及状态 Chip。
-- **关键字搜索**：通过 Room DAO 中的 SQL `LIKE` 语句模糊查询单词标题或释义。
-- **状态筛选**：通过 Filter Chip 快速切换“学习中 (`Learning`)”与“已掌握 (`Completed`)”列表。
-- **悬浮新增按钮 (FAB)**：点击弹出新增页面，默认传递 `wordId = -1`。
+### 1. 数据与基础底层 (成员 A)
+- **Room 四件套 (`data/`)**：`WordEntity`, `WordDao`, `WordDatabase`, `WordRepository`，实现完整的数据库 CRUD 操作与线程安全访问。
+- **界面承载 (`MainActivity.kt`)**：承载 `NavHostFragment`，处理边缘到边缘 (Edge-to-Edge) 安全边距。
+- **工具函数 (`utils/ViewExtensions.kt`)**：防重复点击、Material 确认弹窗与 Toast 扩展。
+- **导航路由定义 (`nav_graph.xml`)**：页面路由声明与 Safe Args 传参规则配置。
 
-### 2. 单词详情 (`WordDetailsFragment`)
-- **信息全貌**：从 `WordRepository` 查出完整单词，展示标题、释义、同义词、例句与笔记。
-- **状态一键切换**：点击“标记为已掌握 / 标记为学习中”，经由 `WordRepository` 同步更新 Room 数据库状态。
-- **编辑与删除**：
-  - 点击“编辑单词”携带当前 `wordId` 跳转至表单页。
-  - 点击“删除单词”弹出 Material 确认对话框，确认后通过 Repository 从 Room 数据库中物理删除。
+### 2. 主列表模块 (成员 B & C)
+- **`WordListFragment.kt` & `fragment_word_list.xml`**：支持列表展示、搜索过滤、Tab 筛选与排序逻辑。
+- **`WordAdapter.kt` & `item_word.xml`**：支持 RecyclerView 列表项适配与 DiffUtil 性能优化。
 
-### 3. 新增 / 编辑单词 (`AddEditWordFragment`)
-- **模式自动判断**：接收 `wordId` 参数，`wordId > 0` 为编辑模式自动回显数据；`wordId <= 0` 为新增模式。
-- **表单校验与持久化**：保存时校验必填项，校验通过后调用 `repository.addWord()` 或 `repository.updateWord()` 存入 Room 数据库。
-- **平滑回退**：数据库保存成功后通过 `findNavController().popBackStack()` 自动返回上一页并刷新列表。
+### 3. 详情与新增/编辑模块 (成员 D)
+- **`WordDetailsFragment.kt` & `fragment_word_details.xml`**：单词详情展示、标记完成/学习中状态、编辑与删除弹窗交互。
+- **`AddEditWordFragment.kt` & `fragment_add_edit_word.xml`**：新增与编辑复用表单、输入非空校验与保存逻辑。
 
 ---
 

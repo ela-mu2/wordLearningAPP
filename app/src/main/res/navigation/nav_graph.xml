@@ -5,10 +5,10 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/wordListFragment">
 
-    <!-- 1. 单词主列表页面（起始页） -->
+    <!-- 1. 单词主列表页面（起始页）- 成员 B & C -->
     <fragment
         android:id="@+id/wordListFragment"
-        android:name="com.example.wordlearning.WordListFragment"
+        android:name="com.example.wordlearning.ui.list.WordListFragment"
         android:label="Word Learning"
         tools:layout="@layout/fragment_word_list">
 
@@ -21,10 +21,10 @@
             app:destination="@id/addEditWordFragment" />
     </fragment>
 
-    <!-- 2. 单词详情页面 -->
+    <!-- 2. 单词详情页面 - 成员 D -->
     <fragment
         android:id="@+id/wordDetailsFragment"
-        android:name="com.example.wordlearning.WordDetailsFragment"
+        android:name="com.example.wordlearning.ui.details.WordDetailsFragment"
         android:label="Word Details"
         tools:layout="@layout/fragment_word_details">
 
@@ -37,10 +37,10 @@
             app:destination="@id/addEditWordFragment" />
     </fragment>
 
-    <!-- 3. 新增 / 编辑单词页面 -->
+    <!-- 3. 新增 / 编辑单词页面 - 成员 D -->
     <fragment
         android:id="@+id/addEditWordFragment"
-        android:name="com.example.wordlearning.AddEditWordFragment"
+        android:name="com.example.wordlearning.ui.form.AddEditWordFragment"
         android:label="Add or Edit Word"
         tools:layout="@layout/fragment_add_edit_word">
 
