@@ -1,9 +1,9 @@
-package com.example.wordlearning
+package com.example.wordlearning.data
 
 import android.content.Context
 
 /**
- * 单词数据仓库类 (Room Repository)
+ * 单词数据仓库类 (Room Repository) - 成员 A
  */
 class WordRepository(context: Context) {
 

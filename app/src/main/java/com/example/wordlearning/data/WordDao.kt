@@ -1,4 +1,4 @@
-package com.example.wordlearning
+package com.example.wordlearning.data
 
 import androidx.room.Dao
 import androidx.room.Delete
@@ -8,7 +8,7 @@ import androidx.room.Query
 import androidx.room.Update
 
 /**
- * 单词数据访问接口 (Room DAO)
+ * 单词数据访问接口 (Room DAO) - 成员 A
  */
 @Dao
 interface WordDao {

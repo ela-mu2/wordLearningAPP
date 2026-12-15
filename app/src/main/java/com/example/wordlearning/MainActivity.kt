@@ -8,7 +8,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.example.wordlearning.databinding.ActivityMainBinding
 
 /**
- * 主 Activity 界面，包含 ViewBinding 以及 Safe Insets 逻辑
+ * 主 Activity 界面（成员 A 负责），承载 NavHostFragment
  */
 class MainActivity : AppCompatActivity() {
 

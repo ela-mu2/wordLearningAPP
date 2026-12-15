@@ -1,4 +1,4 @@
-package com.example.wordlearning
+package com.example.wordlearning.utils
 
 import android.content.Context
 import android.os.SystemClock
@@ -25,7 +25,7 @@ fun View.setOnSingleClickListener(
 }
 
 /**
- * 通用 Material 确认弹窗（供详情页删除单词、标记完成等操作复用）
+ * 通用 Material 确认弹窗
  */
 fun Context.showConfirmDialog(
     title: String,
