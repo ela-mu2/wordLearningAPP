@@ -4,7 +4,7 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 /**
- * 单词数据表实体类 (Room Entity) - 成员 A
+ * 单词数据表实体类 (Room Entity) - PJ
  */
 @Entity(tableName = "words")
 data class WordEntity(

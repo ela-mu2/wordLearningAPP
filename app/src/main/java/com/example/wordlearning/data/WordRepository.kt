@@ -3,7 +3,7 @@ package com.example.wordlearning.data
 import android.content.Context
 
 /**
- * 单词数据仓库类 (Room Repository) - 成员 A
+ * 单词数据仓库类 (Room Repository) - PJ
  */
 class WordRepository(context: Context) {
 

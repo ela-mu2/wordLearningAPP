@@ -5,7 +5,7 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/wordListFragment">
 
-    <!-- 1. 单词主列表页面（起始页）- 成员 B & C -->
+    <!-- 1. 单词主列表页面（起始页）- PC & Sky -->
     <fragment
         android:id="@+id/wordListFragment"
         android:name="com.example.wordlearning.ui.list.WordListFragment"
@@ -21,7 +21,7 @@
             app:destination="@id/addEditWordFragment" />
     </fragment>
 
-    <!-- 2. 单词详情页面 - 成员 D -->
+    <!-- 2. 单词详情页面 - SM -->
     <fragment
         android:id="@+id/wordDetailsFragment"
         android:name="com.example.wordlearning.ui.details.WordDetailsFragment"
@@ -37,7 +37,7 @@
             app:destination="@id/addEditWordFragment" />
     </fragment>
 
-    <!-- 3. 新增 / 编辑单词页面 - 成员 D -->
+    <!-- 3. 新增 / 编辑单词页面 - SM -->
     <fragment
         android:id="@+id/addEditWordFragment"
         android:name="com.example.wordlearning.ui.form.AddEditWordFragment"

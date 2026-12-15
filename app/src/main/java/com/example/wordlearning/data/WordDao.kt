@@ -8,7 +8,7 @@ import androidx.room.Query
 import androidx.room.Update
 
 /**
- * 单词数据访问接口 (Room DAO) - 成员 A
+ * 单词数据访问接口 (Room DAO) - PJ
  */
 @Dao
 interface WordDao {
