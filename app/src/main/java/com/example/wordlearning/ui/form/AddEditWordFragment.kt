@@ -1,4 +1,4 @@
-// 负责人：成员 D
+// 负责人：SM
 package com.example.wordlearning.ui.form
 
 import android.os.Bundle
@@ -10,7 +10,7 @@ import androidx.navigation.fragment.navArgs
 import com.example.wordlearning.R
 
 /**
- * 新增/编辑单词 Fragment（占位存根，由成员 D 负责具体实现）
+ * 新增/编辑单词 Fragment（占位存根，由 SM 负责具体实现）
  */
 class AddEditWordFragment : Fragment() {
 

@@ -8,7 +8,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import java.util.concurrent.Executors
 
 /**
- * 单词 Room 数据库类 (Room Database) - 成员 A
+ * 单词 Room 数据库类 (Room Database) - PJ
  */
 @Database(entities = [WordEntity::class], version = 1, exportSchema = false)
 abstract class WordDatabase : RoomDatabase() {

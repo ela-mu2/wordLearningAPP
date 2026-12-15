@@ -47,48 +47,48 @@
 ```text
 app/src/main/
 ├── java/com/example/wordlearning/
-│   ├── data/                         # 【成员 A 负责】Room 数据库与数据源
+│   ├── data/                         # 【PJ 负责】Room 数据库与数据源
 │   │   ├── WordEntity.kt             # 数据表结构 (@Entity)
 │   │   ├── WordDao.kt                # 数据库操作接口 (@Dao)
 │   │   ├── WordDatabase.kt           # Room 数据库单例
 │   │   └── WordRepository.kt         # 数据仓库（对外提供统一 CRUD 与查询）
 │   ├── ui/
-│   │   ├── list/                     # 【成员 B & C 负责】主列表页
+│   │   ├── list/                     # 【PC & Sky 负责】主列表页
 │   │   │   ├── WordListFragment.kt   # 列表、Tab切换、搜索、排序逻辑
 │   │   │   └── WordAdapter.kt        # RecyclerView 适配器 + DiffUtil
-│   │   ├── details/                  # 【成员 D 负责】详情页
+│   │   ├── details/                  # 【SM 负责】详情页
 │   │   │   └── WordDetailsFragment.kt
-│   │   └── form/                     # 【成员 D 负责】新增/编辑共用页
+│   │   └── form/                     # 【SM 负责】新增/编辑共用页
 │   │       └── AddEditWordFragment.kt
-│   ├── utils/                        # 【成员 A 负责】DRY 工具与高阶函数
+│   ├── utils/                        # 【PJ 负责】DRY 工具与高阶函数
 │   │   └── ViewExtensions.kt         # 弹窗封装、高阶函数回调、防抖点击
-│   └── MainActivity.kt               # 【成员 A 负责】承载 NavHostFragment
+│   └── MainActivity.kt               # 【PJ 负责】承载 NavHostFragment
 └── res/
     ├── layout/
-    │   ├── activity_main.xml         # 【成员 A】导航容器
-    │   ├── fragment_word_list.xml    # 【成员 B & C】搜索栏 + 列表 + 空状态 + 底部Tab + FAB
-    │   ├── item_word.xml             # 【成员 B】单条单词卡片
-    │   ├── fragment_word_details.xml # 【成员 D】单词详情界面
-    │   └── fragment_add_edit_word.xml# 【成员 D】新增/编辑表单界面
+    │   ├── activity_main.xml         # 【PJ】导航容器
+    │   ├── fragment_word_list.xml    # 【PC & Sky】搜索栏 + 列表 + 空状态 + 底部Tab + FAB
+    │   ├── item_word.xml             # 【PC】单条单词卡片
+    │   ├── fragment_word_details.xml # 【SM】单词详情界面
+    │   └── fragment_add_edit_word.xml# 【SM】新增/编辑表单界面
     └── navigation/
-        └── nav_graph.xml             # 【成员 A】全应用页面跳转与 Safe Args 传参
+        └── nav_graph.xml             # 【PJ】全应用页面跳转与 Safe Args 传参
 ```
 
 ---
 
 ## 📱 核心功能分工与模块说明
 
-### 1. 数据与基础底层 (成员 A)
+### 1. 数据与基础底层 (PJ)
 - **Room 四件套 (`data/`)**：`WordEntity`, `WordDao`, `WordDatabase`, `WordRepository`，实现完整的数据库 CRUD 操作与线程安全访问。
 - **界面承载 (`MainActivity.kt`)**：承载 `NavHostFragment`，处理边缘到边缘 (Edge-to-Edge) 安全边距。
 - **工具函数 (`utils/ViewExtensions.kt`)**：防重复点击、Material 确认弹窗与 Toast 扩展。
 - **导航路由定义 (`nav_graph.xml`)**：页面路由声明与 Safe Args 传参规则配置。
 
-### 2. 主列表模块 (成员 B & C)
+### 2. 主列表模块 (PC & Sky)
 - **`WordListFragment.kt` & `fragment_word_list.xml`**：支持列表展示、搜索过滤、Tab 筛选与排序逻辑。
 - **`WordAdapter.kt` & `item_word.xml`**：支持 RecyclerView 列表项适配与 DiffUtil 性能优化。
 
-### 3. 详情与新增/编辑模块 (成员 D)
+### 3. 详情与新增/编辑模块 (SM)
 - **`WordDetailsFragment.kt` & `fragment_word_details.xml`**：单词详情展示、标记完成/学习中状态、编辑与删除弹窗交互。
 - **`AddEditWordFragment.kt` & `fragment_add_edit_word.xml`**：新增与编辑复用表单、输入非空校验与保存逻辑。
 
