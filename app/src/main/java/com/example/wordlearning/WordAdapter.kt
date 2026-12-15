@@ -11,12 +11,12 @@ import com.example.wordlearning.databinding.ItemWordBinding
  * 单词列表 RecyclerView 适配器
  */
 class WordAdapter(
-    private val onItemClick: (WordItem) -> Unit
+    private val onItemClick: (WordEntity) -> Unit
 ) : RecyclerView.Adapter<WordAdapter.WordViewHolder>() {
 
-    private val items = mutableListOf<WordItem>()
+    private val items = mutableListOf<WordEntity>()
 
-    fun submitList(newList: List<WordItem>) {
+    fun submitList(newList: List<WordEntity>) {
         this.items.clear()
         this.items.addAll(newList)
         this.notifyDataSetChanged()
@@ -39,7 +39,7 @@ class WordAdapter(
         private val binding: ItemWordBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: WordItem) {
+        fun bind(item: WordEntity) {
             this.binding.tvTitle.text = item.title
             this.binding.tvMeaning.text = item.meaning
 

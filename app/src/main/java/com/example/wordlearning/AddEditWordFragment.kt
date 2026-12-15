@@ -10,7 +10,7 @@ import androidx.navigation.fragment.navArgs
 import com.example.wordlearning.databinding.FragmentAddEditWordBinding
 
 /**
- * 新增与编辑单词 Fragment，负责校验输入表单并保存单词数据
+ * 新增与编辑单词 Fragment，借助 Room Repository 校验输入表单并保存单词数据
  */
 class AddEditWordFragment : Fragment() {
 
@@ -18,7 +18,8 @@ class AddEditWordFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val args: AddEditWordFragmentArgs by navArgs()
-    private var editingWord: WordItem? = null
+    private lateinit var repository: WordRepository
+    private var editingWord: WordEntity? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -32,9 +33,10 @@ class AddEditWordFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        this.repository = WordRepository.getInstance(requireContext())
         val editWordId = this.args.wordId
         if (editWordId > 0) {
-            this.editingWord = WordManager.getWordById(editWordId)
+            this.editingWord = this.repository.getWordById(editWordId)
         }
 
         this.setupToolbar()
@@ -84,10 +86,10 @@ class AddEditWordFragment : Fragment() {
                 currentEditingWord.meaning = meaning
                 currentEditingWord.synonyms = synonyms
                 currentEditingWord.details = details
-                WordManager.updateWord(currentEditingWord)
+                this.repository.updateWord(currentEditingWord)
                 showToast("Word updated successfully")
             } else {
-                WordManager.addWord(
+                this.repository.addWord(
                     title = title,
                     meaning = meaning,
                     synonyms = synonyms,

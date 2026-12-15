@@ -11,7 +11,7 @@ import androidx.navigation.fragment.findNavController
 import com.example.wordlearning.databinding.FragmentWordListBinding
 
 /**
- * 单词主列表 Fragment，负责单词展示、关键字搜索与分类筛选
+ * 单词主列表 Fragment，结合 Room Database 负责单词展示、关键字搜索与分类筛选
  */
 class WordListFragment : Fragment() {
 
@@ -19,6 +19,7 @@ class WordListFragment : Fragment() {
     private val binding get() = _binding!!
 
     private lateinit var adapter: WordAdapter
+    private lateinit var repository: WordRepository
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -32,6 +33,7 @@ class WordListFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        this.repository = WordRepository.getInstance(requireContext())
         this.setupRecyclerView()
         this.setupListeners()
         this.loadWordList()
@@ -80,7 +82,7 @@ class WordListFragment : Fragment() {
         val keyword = this.binding.etSearch.text.toString()
         val isCompleted = this.binding.chipCompleted.isChecked
 
-        val words = WordManager.getWords(
+        val words = this.repository.getWords(
             isCompleted = isCompleted,
             keyword = keyword,
             isAscending = true

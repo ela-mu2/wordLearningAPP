@@ -18,7 +18,8 @@ class WordDetailsFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val args: WordDetailsFragmentArgs by navArgs()
-    private var currentWord: WordItem? = null
+    private lateinit var repository: WordRepository
+    private var currentWord: WordEntity? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -32,8 +33,9 @@ class WordDetailsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        this.repository = WordRepository.getInstance(requireContext())
         val wordId = this.args.wordId
-        this.currentWord = WordManager.getWordById(wordId)
+        this.currentWord = this.repository.getWordById(wordId)
 
         if (this.currentWord == null) {
             showToast("Word not found")
@@ -90,7 +92,7 @@ class WordDetailsFragment : Fragment() {
 
         // 切换学习状态
         this.binding.btnToggleStatus.setOnSingleClickListener {
-            val updatedStatus = WordManager.toggleWordStatus(word.id)
+            val updatedStatus = this.repository.toggleWordStatus(word.id)
             word.isCompleted = updatedStatus
             this.updateStatusUi(updatedStatus)
             val msg = if (updatedStatus) "Marked as Completed" else "Marked as Learning"
@@ -113,7 +115,7 @@ class WordDetailsFragment : Fragment() {
                 positiveText = "Delete",
                 negativeText = "Cancel"
             ) {
-                WordManager.deleteWord(word.id)
+                this.repository.deleteWord(word.id)
                 showToast("Word deleted successfully")
                 findNavController().popBackStack()
             }
