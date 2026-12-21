@@ -17,6 +17,7 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.wordlearning.R
+import androidx.navigation.fragment.findNavController
 
 /**
  * 单词主列表 Fragment（占位存根，由 PC & Sky 负责具体实现）
@@ -84,8 +85,9 @@ class WordListFragment : Fragment() {
         }
 
         btnAddNew.setOnClickListener {
-            // TODO: Navigate to AddEditWordFragment in "Add" mode
-            Toast.makeText(requireContext(), "Add New clicked", Toast.LENGTH_SHORT).show()
+            findNavController().navigate(
+                R.id.action_wordListFragment_to_addEditWordFragment
+            )
         }
 
         updateTabStyles(tabNewWord, tabCompletedWord)
