@@ -19,6 +19,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.wordlearning.R
+import androidx.navigation.fragment.findNavController
 import com.example.wordlearning.data.WordRepository
 
 /**
@@ -106,6 +107,7 @@ class WordListFragment : Fragment() {
         // 4. 点击 + Add New -> Navigation 跳转到 AddEditWordFragment（新增模式传 -1）
         btnAddNew.setOnClickListener {
             findNavController().navigate(
+                R.id.action_wordListFragment_to_addEditWordFragment
                 R.id.addEditWordFragment,
                 bundleOf("wordId" to -1)
             )
