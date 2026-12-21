@@ -1,10 +1,10 @@
 package com.example.wordlearning.data
-
+// PJ
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 /**
- * 单词数据表实体类 (Room Entity) - PJ
+ * 单词数据表实体类 (Room Entity)
  */
 @Entity(tableName = "words")
 data class WordEntity(

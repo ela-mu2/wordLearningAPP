@@ -1,12 +1,12 @@
-
 package com.example.wordlearning.ui.form
-
+// SM
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
@@ -39,35 +39,33 @@ class AddEditWordFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        repository = WordRepository.getInstance(requireContext())
+        this.repository = WordRepository.getInstance(requireContext())
 
-        // Connect XML components
         val titleInput = view.findViewById<EditText>(R.id.etTitle)
         val meaningInput = view.findViewById<EditText>(R.id.etMeaning)
         val synonymsInput = view.findViewById<EditText>(R.id.etSynonyms)
         val detailsInput = view.findViewById<EditText>(R.id.etDetails)
 
+        val btnBack = view.findViewById<ImageButton>(R.id.btnBack)
         val formTitle = view.findViewById<TextView>(R.id.tvFormTitle)
         val saveButton = view.findViewById<Button>(R.id.btnSaveWord)
 
-        val wordId = args.wordId
+        btnBack.setOnClickListener {
+            findNavController().navigateUp()
+        }
 
-        // Check Add Mode or Edit Mode
+        val wordId = this.args.wordId
+
         if (wordId == -1) {
-
-            // Add Mode
             formTitle.text = "Add New Word"
             saveButton.text = "Add"
-
         } else {
-
-            // Edit Mode
             formTitle.text = "Update Word"
             saveButton.text = "Update"
-            //从 Room Database 读取原本的 Word，再填入 EditText
-            existingWord = repository.getWordById(wordId)
 
-            if (existingWord == null) {
+            this.existingWord = this.repository.getWordById(wordId)
+
+            if (this.existingWord == null) {
                 Toast.makeText(
                     requireContext(),
                     "Word not found",
@@ -78,22 +76,18 @@ class AddEditWordFragment : Fragment() {
                 return
             }
 
-            // Fill in existing word data
-            titleInput.setText(existingWord?.title)
-            meaningInput.setText(existingWord?.meaning)
-            synonymsInput.setText(existingWord?.synonyms)
-            detailsInput.setText(existingWord?.details)
+            titleInput.setText(this.existingWord?.title)
+            meaningInput.setText(this.existingWord?.meaning)
+            synonymsInput.setText(this.existingWord?.synonyms)
+            detailsInput.setText(this.existingWord?.details)
         }
 
-        // Save Button
         saveButton.setOnClickListener {
-
             val title = titleInput.text.toString().trim()
             val meaning = meaningInput.text.toString().trim()
             val synonyms = synonymsInput.text.toString().trim()
             val details = detailsInput.text.toString().trim()
 
-            // Validate required fields
             if (title.isEmpty()) {
                 titleInput.error = "Please enter a title"
                 titleInput.requestFocus()
@@ -105,13 +99,9 @@ class AddEditWordFragment : Fragment() {
                 meaningInput.requestFocus()
                 return@setOnClickListener
             }
-            //不读取旧资料
-            // 输入框保持空白
-            //使用 repository.addWord() 新增资料
-            if (wordId == -1) {
 
-                // Add New Word
-                repository.addWord(
+            if (wordId == -1) {
+                this.repository.addWord(
                     title = title,
                     meaning = meaning,
                     synonyms = synonyms,
@@ -125,9 +115,7 @@ class AddEditWordFragment : Fragment() {
                 ).show()
 
             } else {
-
-                // Update Existing Word
-                val oldWord = existingWord ?: return@setOnClickListener
+                val oldWord = this.existingWord ?: return@setOnClickListener
 
                 val updatedWord = oldWord.copy(
                     title = title,
@@ -136,7 +124,7 @@ class AddEditWordFragment : Fragment() {
                     details = details
                 )
 
-                repository.updateWord(updatedWord)
+                this.repository.updateWord(updatedWord)
 
                 Toast.makeText(
                     requireContext(),
@@ -145,7 +133,6 @@ class AddEditWordFragment : Fragment() {
                 ).show()
             }
 
-            // Return to previous page
             findNavController().navigateUp()
         }
     }

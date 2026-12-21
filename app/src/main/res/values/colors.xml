@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- PJ -->
 <resources>
     <!-- 主色调：清新天蓝色 -->
     <color name="sky_blue_primary">#2196F3</color>
@@ -17,4 +18,6 @@
     <color name="text_primary">#1E293B</color>
     <color name="text_secondary">#64748B</color>
     <color name="divider_gray">#E2E8F0</color>
+    <color name="search_bg">#EDF2F7</color>
+    <color name="tab_inactive">#94A3B8</color>
 </resources>

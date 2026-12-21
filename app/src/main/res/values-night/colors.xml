@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PJ -->
+<resources>
+    <!-- 主色调：清新天蓝色 (Dark Theme) -->
+    <color name="sky_blue_primary">#2196F3</color>
+    <color name="sky_blue_dark">#1976D2</color>
+    <color name="sky_blue_light">#1976D2</color>
+    <color name="sky_blue_container">#1E293B</color>
+
+    <!-- 辅助与状态色 -->
+    <color name="teal_accent">#00BCD4</color>
+    <color name="success_green">#4CAF50</color>
+    <color name="danger_red">#EF5350</color>
+
+    <!-- 背景与文字表面色 -->
+    <color name="background_light">#0F172A</color>
+    <color name="surface_white">#1E293B</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="divider_gray">#334155</color>
+    <color name="search_bg">#334155</color>
+    <color name="tab_inactive">#64748B</color>
+</resources>
