@@ -9,16 +9,28 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.wordlearning.R
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 
 data class WordItem(
     val id: Long,
     val title: String,
     val definition: String,
-    val isCompleted: Boolean = false
+    val isCompleted: Boolean = false,
+    val createdAt: Long
 )
 /**
  * 单词列表 RecyclerView 适配器（占位存根，由 PC 负责具体实现）
  */
+interface WordRepository {
+    fun getWords(): Flow<List<WordItem>>
+}
+
+class PlaceholderWordRepository : WordRepository {
+    private val wordsFlow = MutableStateFlow<List<WordItem>>(emptyList())
+    override fun getWords(): Flow<List<WordItem>> = wordsFlow
+}
+
 class WordAdapter(
     private val onItemClick: (WordItem) -> Unit
 ) : ListAdapter<WordItem, WordAdapter.WordViewHolder>(WordDiffCallback()) {
@@ -49,12 +61,10 @@ class WordAdapter(
     }
 
     private class WordDiffCallback : DiffUtil.ItemCallback<WordItem>() {
-        override fun areItemsTheSame(oldItem: WordItem, newItem: WordItem): Boolean {
-            return oldItem.id == newItem.id
-        }
+        override fun areItemsTheSame(oldItem: WordItem, newItem: WordItem): Boolean =
+            oldItem.id == newItem.id
 
-        override fun areContentsTheSame(oldItem: WordItem, newItem: WordItem): Boolean {
-            return oldItem == newItem
-        }
+        override fun areContentsTheSame(oldItem: WordItem, newItem: WordItem): Boolean =
+            oldItem == newItem
     }
 }
