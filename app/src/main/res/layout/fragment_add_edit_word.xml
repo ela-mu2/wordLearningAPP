@@ -59,6 +59,8 @@
                 android:inputType="textCapWords"
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp"
+                android:textColor="#3D3D3D"
+                android:textColorHint="#6A6A6A"
                 android:textSize="14sp" />
 
             <!-- Meaning -->
@@ -78,6 +80,8 @@
                 android:layout_marginTop="6dp"
                 android:background="@android:drawable/edit_text"
                 android:hint="Meaning"
+                android:textColor="#3D3D3D"
+                android:textColorHint="#6A6A6A"
                 android:inputType="textCapSentences"
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp"
@@ -100,6 +104,8 @@
                 android:layout_marginTop="6dp"
                 android:background="@android:drawable/edit_text"
                 android:hint="Synonym"
+                android:textColor="#3D3D3D"
+                android:textColorHint="#6A6A6A"
                 android:inputType="textCapWords"
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp"
@@ -123,6 +129,8 @@
                 android:background="@android:drawable/edit_text"
                 android:gravity="top|start"
                 android:hint="Details"
+                android:textColor="#3D3D3D"
+                android:textColorHint="#6A6A6A"
                 android:inputType="textMultiLine|textCapSentences"
                 android:padding="12dp"
                 android:textSize="14sp" />
