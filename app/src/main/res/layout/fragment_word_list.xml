@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- PC & Sky -->
+<!-- 主列表 Fragment 布局 [主界面布局] -->
+<!-- ConstraintLayout 约束布局 + RecyclerView + 空状态联动 + 底部 Tab 栏 -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -7,7 +9,7 @@
     android:layout_height="match_parent"
     android:background="@color/background_light">
 
-    <!-- Header Title -->
+    <!-- 顶部标题栏 -->
     <TextView
         android:id="@+id/tvHeaderTitle"
         android:layout_width="0dp"
@@ -23,7 +25,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Search + Sort Bar -->
+    <!-- 实时搜索输入框 + 排序按钮组合栏 [搜索与排序] -->
     <LinearLayout
         android:id="@+id/searchContainer"
         android:layout_width="0dp"
@@ -75,7 +77,7 @@
         app:layout_constraintTop_toTopOf="@+id/searchContainer"
         app:tint="@color/sky_blue_primary" />
 
-    <!-- RecyclerView -->
+    <!-- 单词列表控件 [RecyclerView] -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvWords"
         android:layout_width="0dp"
@@ -92,7 +94,7 @@
         app:layout_constraintTop_toBottomOf="@+id/searchContainer"
         tools:listitem="@layout/item_word" />
 
-    <!-- Empty State -->
+    <!-- 数据为空时的占位图文布局 [空数据状态] -->
     <LinearLayout
         android:id="@+id/layoutEmptyState"
         android:layout_width="wrap_content"
@@ -123,7 +125,7 @@
             android:textSize="15sp" />
     </LinearLayout>
 
-    <!-- + Add New Button -->
+    <!-- 右下角快捷新增悬浮 Button [新增入口] -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnAddNew"
         android:layout_width="wrap_content"
@@ -143,7 +145,7 @@
         app:layout_constraintBottom_toTopOf="@+id/bottomTabBar"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Bottom Filter Tabs: New Word / Completed Word -->
+    <!-- 底部 Filter Tab 栏（New Word / Completed Word） [Tab 切换] -->
     <LinearLayout
         android:id="@+id/bottomTabBar"
         android:layout_width="0dp"

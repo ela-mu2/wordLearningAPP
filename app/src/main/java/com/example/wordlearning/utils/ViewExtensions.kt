@@ -1,5 +1,5 @@
 package com.example.wordlearning.utils
-
+// PJ
 import android.content.Context
 import android.os.SystemClock
 import android.view.LayoutInflater
@@ -13,8 +13,11 @@ import androidx.fragment.app.Fragment
 import com.example.wordlearning.R
 
 /**
- * 防重复点击扩展函数，避免快速连续点击触发多次导航或保存
+ * 全局 UI 扩展函数集 [开闭原则]
+ * 防连击 + 自定义透明背景圆角 Dialog 封装
  */
+
+// 计算点击时间间隔防连击 [防连击]
 fun View.setOnSingleClickListener(
     intervalMs: Long = 600L,
     onSingleClick: (View) -> Unit
@@ -29,10 +32,7 @@ fun View.setOnSingleClickListener(
     }
 }
 
-/**
- * 基于 sortDialog 规范的基础 Dialog 显示扩展函数
- * 统一处理布局填充、窗口背景透明（露出 bg_dialog_rounded 16dp 圆角）、视图配置与 show/dismiss 显隐控制
- */
+// 统一弹窗配置，去除原生矩形底色透出 16dp 圆角 [Dialog 封装]
 fun Context.showCustomDialog(
     @LayoutRes layoutResId: Int,
     setupView: (dialogView: View, dialog: AlertDialog) -> Unit
@@ -42,9 +42,10 @@ fun Context.showCustomDialog(
         .setView(dialogView)
         .create()
 
-    // 隐藏系统默认矩形底色，露出 16dp 圆角背景
+    // 设为透明底色，露出 custom shape 圆角 [圆角透明背景]
     dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
+    // 回调配置 View [高阶函数回调]
     setupView(dialogView, dialog)
     dialog.show()
     return dialog
@@ -57,9 +58,7 @@ fun Fragment.showCustomDialog(
     return context?.showCustomDialog(layoutResId, setupView)
 }
 
-/**
- * 自定义圆角确认弹窗（基于 sortDialog 基准规范，使用 R.layout.dialog_confirm）
- */
+// 通用确认弹窗封装 [复用 ConfirmDialog]
 fun Context.showConfirmDialog(
     title: String,
     message: String,
@@ -104,9 +103,7 @@ fun Fragment.showConfirmDialog(
     )
 }
 
-/**
- * 简化 Toast 提示
- */
+// 简化 Toast 弹出扩展
 fun Context.showToast(message: String, isLong: Boolean = false) {
     val duration = if (isLong) {
         Toast.LENGTH_LONG

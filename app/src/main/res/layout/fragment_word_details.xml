@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SM -->
+<!-- 单词详情卡片展示布局 [详情布局] -->
+<!-- 卡片式包装 + 操作按钮组合栏 -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -13,7 +15,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Header Bar with Back Button -->
+        <!-- 顶部 Title 栏 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="56dp"
@@ -42,7 +44,7 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Top Action Buttons Bar -->
+        <!-- 顶部三操作按钮（完成/更新/删除） [快捷操作栏] -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -87,7 +89,7 @@
                 app:cornerRadius="10dp" />
         </LinearLayout>
 
-        <!-- Main Card Container -->
+        <!-- 详细数据卡片 [MaterialCardView] -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -104,7 +106,7 @@
                 android:orientation="vertical"
                 android:padding="20dp">
 
-                <!-- Word Title -->
+                <!-- 单词标题大字显示 -->
                 <TextView
                     android:id="@+id/wordTitleText"
                     android:layout_width="match_parent"
@@ -121,7 +123,7 @@
                     android:layout_marginBottom="16dp"
                     android:background="@color/divider_gray" />
 
-                <!-- Meaning -->
+                <!-- 含义字段区 -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -139,7 +141,7 @@
                     android:textSize="16sp"
                     tools:text="短暂的，朝生暮死的" />
 
-                <!-- Synonyms -->
+                <!-- 同义词字段区 -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -158,7 +160,7 @@
                     android:textSize="15sp"
                     tools:text="transient, fleeting" />
 
-                <!-- Details -->
+                <!-- 详细解释说明区 -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

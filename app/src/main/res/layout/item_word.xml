@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- PC -->
+<!-- 单词列表单项布局 [RecyclerView Item] -->
+<!-- MaterialCardView 包装 + 状态勾选图标 -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -21,6 +23,7 @@
         android:orientation="horizontal"
         android:padding="16dp">
 
+        <!-- 单词标题与定义描述区 -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -46,6 +49,7 @@
                 tools:text="Meaning: 短暂的，朝生暮死的" />
         </LinearLayout>
 
+        <!-- 完成状态点击/切换图标 [完成状态切换] -->
         <ImageButton
             android:id="@+id/btnDone"
             android:layout_width="40dp"

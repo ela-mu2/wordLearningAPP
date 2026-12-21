@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- PJ / SM -->
+<!-- 通用确认弹窗布局 [ConfirmDialog] -->
+<!-- 圆角背景样式支持与两按钮搭配 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -7,6 +9,7 @@
     android:orientation="vertical"
     android:padding="24dp">
 
+    <!-- 弹窗标题与提示内容 -->
     <TextView
         android:id="@+id/tvDialogTitle"
         android:layout_width="wrap_content"
@@ -25,6 +28,7 @@
         android:textColor="@color/text_primary"
         android:textSize="15sp" />
 
+    <!-- 否定与肯定按钮栏 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

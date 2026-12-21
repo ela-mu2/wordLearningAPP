@@ -8,14 +8,13 @@ import androidx.room.Query
 import androidx.room.Update
 
 /**
- * 单词数据访问接口 (Room DAO)
+ * 数据库 SQL 操作接口 [接口解耦]
+ * 模糊搜索 + 动态升降序 SQL
  */
 @Dao
 interface WordDao {
 
-    /**
-     * 根据完成状态与关键字筛选单词列表
-     */
+    // 状态过滤 + 忽略大小写模糊搜索 + 动态排序
     @Query("""
         SELECT * FROM words 
         WHERE isCompleted = :isCompleted 
@@ -26,39 +25,27 @@ interface WordDao {
     """)
     fun getWords(isCompleted: Boolean, keyword: String, isAscending: Boolean = true): List<WordEntity>
 
-    /**
-     * 根据 ID 获取单词详情
-     */
+    // 主键查单条记录，用于详情或编辑
     @Query("SELECT * FROM words WHERE id = :id LIMIT 1")
     fun getWordById(id: Int): WordEntity?
 
-    /**
-     * 插入新单词
-     */
+    // 插入新单词，冲突时替换 [新增]
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertWord(word: WordEntity): Long
 
-    /**
-     * 批量插入单词（用于预置数据，避免重复）
-     */
+    // 预置数据批量插入，忽略重复项 [初始化]
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     fun insertWords(words: List<WordEntity>): List<Long>
 
-    /**
-     * 更新已有单词
-     */
+    // 更新单词，返回影响行数 [更新]
     @Update
     fun updateWord(word: WordEntity): Int
 
-    /**
-     * 删除指定单词
-     */
+    // 实体删除 [删除]
     @Delete
     fun deleteWord(word: WordEntity): Int
 
-    /**
-     * 根据 ID 删除单词
-     */
+    // ID 直接删除 [安全删除]
     @Query("DELETE FROM words WHERE id = :id")
     fun deleteWordById(id: Int): Int
 }
