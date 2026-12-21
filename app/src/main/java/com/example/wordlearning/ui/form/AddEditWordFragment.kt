@@ -13,7 +13,6 @@ import com.example.wordlearning.R
  * 新增/编辑单词 Fragment（占位存根，由 SM 负责具体实现）
  */
 class AddEditWordFragment : Fragment() {
-
     private val args: AddEditWordFragmentArgs by navArgs()
 
     override fun onCreateView(

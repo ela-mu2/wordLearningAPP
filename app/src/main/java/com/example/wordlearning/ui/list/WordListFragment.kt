@@ -68,11 +68,11 @@ class WordListFragment : Fragment() {
         rvWords = recyclerView
         layoutEmptyState = emptyState
 
-        // 2. Card click -> WordDetailsFragment with wordId
+        // 2. Card click -> WordDetailsFragment with wordId (Int)
         adapter = WordAdapter { clickedWord ->
             navigateSafely(
-                actionId = R.id.action_wordList_to_wordDetails,
-                args = bundleOf("wordId" to clickedWord.id)
+                actionId = R.id.action_wordListFragment_to_wordDetailsFragment,
+                args = bundleOf("wordId" to clickedWord.id.toInt())
             )
         }
 
@@ -105,11 +105,11 @@ class WordListFragment : Fragment() {
             refreshList()
         }
 
-        // 4. + Add New -> AddEditWordFragment in Add mode
+        // 4. + Add New -> AddEditWordFragment in Add mode (Int -1)
         btnAddNew.setOnClickListener {
             navigateSafely(
-                actionId = R.id.action_wordList_to_addEditWord,
-                args = bundleOf("wordId" to -1L)
+                actionId = R.id.action_wordListFragment_to_addEditWordFragment,
+                args = bundleOf("wordId" to -1)
             )
         }
 
