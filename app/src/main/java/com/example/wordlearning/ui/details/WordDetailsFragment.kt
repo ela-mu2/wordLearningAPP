@@ -66,6 +66,14 @@ class WordDetailsFragment : Fragment() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+
+        view?.let { currentView ->
+            loadWordDetails(currentView)
+        }
+    }
+
     // Get word data from Repository and display it
     private fun loadWordDetails(view: View) {
 
