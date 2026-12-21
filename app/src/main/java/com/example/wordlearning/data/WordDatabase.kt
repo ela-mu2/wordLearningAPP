@@ -9,17 +9,21 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import java.util.concurrent.Executors
 
 /**
- * 单词 Room 数据库类 (Room Database)
+ * Room 数据库实例与建表 [单例]
+ * 双重检查锁单例 + 建表异步预置数据
  */
 @Database(entities = [WordEntity::class], version = 1, exportSchema = false)
 abstract class WordDatabase : RoomDatabase() {
 
+    // 暴露 DAO 接口 [接口解耦]
     abstract fun wordDao(): WordDao
 
     companion object {
+        // Volatile 保证多线程可见性 [单例]
         @Volatile
         private var INSTANCE: WordDatabase? = null
 
+        // 双重检查锁获取单例 [线程安全]
         fun getDatabase(context: Context): WordDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -28,6 +32,7 @@ abstract class WordDatabase : RoomDatabase() {
                     "word_database"
                 )
                 .allowMainThreadQueries()
+                // 建表成功后回调，异步插入初始单词 [数据预置]
                 .addCallback(object : RoomDatabase.Callback() {
                     override fun onCreate(db: SupportSQLiteDatabase) {
                         super.onCreate(db)

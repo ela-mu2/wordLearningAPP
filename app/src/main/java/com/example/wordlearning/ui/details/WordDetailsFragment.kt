@@ -14,8 +14,13 @@ import com.example.wordlearning.R
 import com.example.wordlearning.data.WordRepository
 import com.example.wordlearning.utils.showConfirmDialog
 
+/**
+ * 单词详情展示 Fragment [UI 层]
+ * SafeArgs 传值 + 操作二次确认弹窗
+ */
 class WordDetailsFragment : Fragment() {
 
+    // 接收 SafeArgs 传参 wordId [SafeArgs]
     private val args: WordDetailsFragmentArgs by navArgs()
 
     private lateinit var repository: WordRepository
@@ -40,27 +45,32 @@ class WordDetailsFragment : Fragment() {
         this.currentWordId = this.args.wordId
         this.repository = WordRepository.getInstance(requireContext())
 
+        // 返回按钮回退上一页 [Navigation]
         view.findViewById<ImageButton>(R.id.btnBack)?.setOnClickListener {
             findNavController().navigateUp()
         }
 
         this.loadWordDetails(view)
 
+        // 切换完成状态 [二次确认]
         view.findViewById<View>(R.id.doneButton).setOnClickListener {
             this.showDoneConfirmation()
         }
 
+        // 跳转编辑表单 [页面导航]
         view.findViewById<View>(R.id.updateButton).setOnClickListener {
             findNavController().navigate(
                 WordDetailsFragmentDirections.actionWordDetailsFragmentToAddEditWordFragment(this.currentWordId)
             )
         }
 
+        // 删除当前单词 [二次确认]
         view.findViewById<View>(R.id.deleteButton).setOnClickListener {
             this.showDeleteConfirmation()
         }
     }
 
+    // 重获焦点时刷新最新详情 [数据同步]
     override fun onResume() {
         super.onResume()
         this.view?.let { currentView ->
@@ -68,6 +78,7 @@ class WordDetailsFragment : Fragment() {
         }
     }
 
+    // 根据 ID 从 Repository 加载并渲染单词 [数据加载]
     private fun loadWordDetails(view: View) {
         val word = this.repository.getWordById(this.currentWordId)
         if (word != null) {
@@ -77,6 +88,7 @@ class WordDetailsFragment : Fragment() {
             view.findViewById<TextView>(R.id.detailsText).text = if (word.details.isNotBlank()) word.details else "None"
             view.findViewById<TextView>(R.id.doneButton).text = if (word.isCompleted) "Undone" else "Done"
         } else {
+            // 防空判空兜底，找不到记录自动退出 [容错机制]
             Toast.makeText(
                 requireContext(),
                 "Word not found",
@@ -86,6 +98,7 @@ class WordDetailsFragment : Fragment() {
         }
     }
 
+    // 弹出状态切换确认框 [ConfirmDialog 封装]
     private fun showDoneConfirmation() {
         val word = this.repository.getWordById(this.currentWordId) ?: return
         val isCompleted = word.isCompleted
@@ -108,6 +121,7 @@ class WordDetailsFragment : Fragment() {
             positiveText = "Yes",
             negativeText = "No"
         ) {
+            // 回调中更新数据库并导航回退 [Lambda 回调]
             this.repository.toggleWordStatus(this.currentWordId)
             Toast.makeText(
                 requireContext(),
@@ -118,12 +132,14 @@ class WordDetailsFragment : Fragment() {
         }
     }
 
+    // 弹出删除确认框 [ConfirmDialog 封装]
     private fun showDeleteConfirmation() {
         showConfirmDialog(
             title = "Confirm Delete",
             message = "Are you sure you want to delete this word?",
             positiveText = "Delete"
         ) {
+            // 异步从数据库删除记录并回退上一页 [删除操作]
             this.repository.deleteWord(this.currentWordId)
             Toast.makeText(requireContext(), "Word deleted successfully", Toast.LENGTH_SHORT).show()
             findNavController().navigateUp()

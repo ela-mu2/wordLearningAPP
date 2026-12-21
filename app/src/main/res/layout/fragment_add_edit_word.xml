@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SM -->
+<!-- 新增/编辑单词输入表单 [表单布局] -->
+<!-- ScrollView 适配长表单 + 底部提交 Button -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -7,7 +9,7 @@
     android:layout_height="match_parent"
     android:background="@color/background_light">
 
-    <!-- Screen Title: "Add New Word" or "Update Word" with Back Button -->
+    <!-- 顶部导航栏（返回按钮 + 动态标题） -->
     <LinearLayout
         android:id="@+id/headerBar"
         android:layout_width="0dp"
@@ -41,7 +43,7 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Input Fields Form -->
+    <!-- 可滚动表单区域 [ScrollView] -->
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -59,7 +61,7 @@
             android:orientation="vertical"
             android:paddingBottom="16dp">
 
-            <!-- Title -->
+            <!-- 单词标题输入区 -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -83,7 +85,7 @@
                 android:textColorHint="@color/text_secondary"
                 android:textSize="14sp" />
 
-            <!-- Meaning -->
+            <!-- 含义输入区 -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -107,7 +109,7 @@
                 android:textColorHint="@color/text_secondary"
                 android:textSize="14sp" />
 
-            <!-- Synonyms -->
+            <!-- 同义词输入区 -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -131,7 +133,7 @@
                 android:textColorHint="@color/text_secondary"
                 android:textSize="14sp" />
 
-            <!-- Details -->
+            <!-- 详细说明输入区（支持多行输入） -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -157,7 +159,7 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Bottom Add / Update Button -->
+    <!-- 底部保存/更新按钮 -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnSaveWord"
         android:layout_width="0dp"

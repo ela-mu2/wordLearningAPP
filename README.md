@@ -95,13 +95,13 @@ app/src/main/
 
 ### 1. 详细分工说明
 
-- **PJ (Member A) — 数据层与架构基础**
+- **PJ — 数据层与架构基础**
   - **负责内容**：Room 的 `WordEntity`、`WordDao`、`WordDatabase`、`WordRepository`；页面承载 `MainActivity`；路由管理 `nav_graph.xml`；全局颜色/主题样式与 DRY 工具类 `ViewExtensions.kt`。
-- **PC (Member B) — 主列表展示与空状态**
+- **PC — 主列表展示与空状态**
   - **负责内容**：主列表基础布局、`item_word.xml` 单词卡片、`WordAdapter` (ListAdapter + DiffUtil)、底部 Tab 切换 (New Word / Completed Word)、无单词时的空状态提示以及 `+ Add New` FAB 按钮导航。
-- **Sky (Member C) — 主列表搜索与排序**
+- **Sky — 主列表搜索与排序**
   - **负责内容**：顶部实时搜索栏（无匹配状态处理）、排序按钮与 Sort Dialog 弹窗 (`dialog_sort.xml`)，以及升降序/按标题/按日期排序与搜索框的联动查询逻辑。
-- **SM (Member D) — 详情页与 CRUD 表单**
+- **SM — 详情页与 CRUD 表单**
   - **负责内容**：单词详情页 (`WordDetailsFragment`)、复用同一表单逻辑的新增/编辑页 (`AddEditWordFragment`) 及输入校验， Done/Update/Delete 顶栏与底部按钮交互及确认弹窗 (`dialog_confirm.xml`)。
 
 ### 2. 协作与文档规范

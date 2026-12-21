@@ -3,7 +3,8 @@ package com.example.wordlearning.data
 import android.content.Context
 
 /**
- * 单词数据仓库类 (Room Repository)
+ * 统一数据仓库入口 [单一职责]
+ * 双重检查锁单例 + 屏蔽 Room DAO 细节
  */
 class WordRepository(context: Context) {
 
@@ -13,6 +14,7 @@ class WordRepository(context: Context) {
         @Volatile
         private var INSTANCE: WordRepository? = null
 
+        // 单例模式获取 Repository [单例]
         fun getInstance(context: Context): WordRepository {
             return INSTANCE ?: synchronized(this) {
                 val instance = WordRepository(context)
@@ -22,9 +24,7 @@ class WordRepository(context: Context) {
         }
     }
 
-    /**
-     * 根据完成状态与关键字获取单词列表
-     */
+    // 清空前后空格并转发 DAO 查询 [封装]
     fun getWords(isCompleted: Boolean, keyword: String = "", isAscending: Boolean = true): List<WordEntity> {
         val cleanKeyword = keyword.trim()
         return this.wordDao.getWords(
@@ -34,16 +34,12 @@ class WordRepository(context: Context) {
         )
     }
 
-    /**
-     * 根据 ID 获取单词详情
-     */
+    // 根据 ID 查询单一记录
     fun getWordById(id: Int): WordEntity? {
         return this.wordDao.getWordById(id)
     }
 
-    /**
-     * 新增单词
-     */
+    // 组装 Entity 并调用 DAO 插入 [新增]
     fun addWord(title: String, meaning: String, synonyms: String, details: String) {
         val newWord = WordEntity(
             title = title,
@@ -55,23 +51,17 @@ class WordRepository(context: Context) {
         this.wordDao.insertWord(newWord)
     }
 
-    /**
-     * 更新已有单词
-     */
+    // 转发 DAO 更新已有实体 [更新]
     fun updateWord(updatedWord: WordEntity) {
         this.wordDao.updateWord(updatedWord)
     }
 
-    /**
-     * 删除指定 ID 的单词
-     */
+    // 按 ID 转发 DAO 删除 [删除]
     fun deleteWord(id: Int) {
         this.wordDao.deleteWordById(id)
     }
 
-    /**
-     * 切换单词的完成状态
-     */
+    // 状态翻转逻辑二次封装 [业务封装]
     fun toggleWordStatus(id: Int): Boolean {
         val target = this.getWordById(id)
         if (target != null) {
