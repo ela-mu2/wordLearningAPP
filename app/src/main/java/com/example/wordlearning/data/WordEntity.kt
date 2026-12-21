@@ -1,5 +1,5 @@
 package com.example.wordlearning.data
-
+// PJ
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 

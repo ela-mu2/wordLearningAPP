@@ -1,14 +1,8 @@
 package com.example.wordlearning.ui.list
-
-import android.content.res.ColorStateList
-import android.graphics.Color
-import android.graphics.Typeface
-import android.graphics.drawable.ColorDrawable
-import android.graphics.drawable.GradientDrawable
+// PC & Sky
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,11 +10,9 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.LinearLayout
-import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
@@ -28,6 +20,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.wordlearning.R
 import com.example.wordlearning.data.WordRepository
+import com.example.wordlearning.utils.setOnSingleClickListener
+import com.example.wordlearning.utils.showCustomDialog
 
 /**
  * 排序字段枚举（按标题 / 按日期）
@@ -135,149 +129,35 @@ class WordListFragment : Fragment() {
     }
 
     private fun showSortDialog() {
-        val context = requireContext()
-        val density = resources.displayMetrics.density
-        fun dp(value: Int): Int = (value * density).toInt()
+        showCustomDialog(R.layout.dialog_sort) { dialogView, dialog ->
+            val rgSortOrder = dialogView.findViewById<RadioGroup>(R.id.rgSortOrder)
+            val rgSortBy = dialogView.findViewById<RadioGroup>(R.id.rgSortBy)
+            val btnDone = dialogView.findViewById<Button>(R.id.btnDone)
 
-        val primaryColor = ContextCompat.getColor(context, R.color.sky_blue_primary)
-        val textColor = ContextCompat.getColor(context, R.color.text_primary)
-        val cardBgColor = ContextCompat.getColor(context, R.color.surface_white)
-        val radioTint = ColorStateList.valueOf(primaryColor)
-
-        val rootLayout = LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(24), dp(24), dp(24), dp(24))
-            background = GradientDrawable().apply {
-                setColor(cardBgColor)
-                cornerRadius = dp(16).toFloat()
-            }
-        }
-
-        val tvSortOrder = TextView(context).apply {
-            text = "Sort order"
-            textSize = 16f
-            setTextColor(textColor)
-            setTypeface(typeface, Typeface.BOLD)
-        }
-
-        val rbAscending = RadioButton(context).apply {
-            id = View.generateViewId()
-            text = "Ascending"
-            textSize = 15f
-            setTextColor(textColor)
-            buttonTintList = radioTint
-            layoutParams = RadioGroup.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-        }
-
-        val rbDescending = RadioButton(context).apply {
-            id = View.generateViewId()
-            text = "Descending"
-            textSize = 15f
-            setTextColor(textColor)
-            buttonTintList = radioTint
-            layoutParams = RadioGroup.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-        }
-
-        val rgSortOrder = RadioGroup(context).apply {
-            orientation = RadioGroup.HORIZONTAL
-            layoutParams = LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-            ).apply { topMargin = dp(8) }
-            addView(rbAscending)
-            addView(rbDescending)
-        }
-
-        val tvSortBy = TextView(context).apply {
-            text = "Sort by"
-            textSize = 16f
-            setTextColor(textColor)
-            setTypeface(typeface, Typeface.BOLD)
-            layoutParams = LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-            ).apply { topMargin = dp(20) }
-        }
-
-        val rbTitle = RadioButton(context).apply {
-            id = View.generateViewId()
-            text = "Title"
-            textSize = 15f
-            setTextColor(textColor)
-            buttonTintList = radioTint
-            layoutParams = RadioGroup.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-        }
-
-        val rbDate = RadioButton(context).apply {
-            id = View.generateViewId()
-            text = "Date"
-            textSize = 15f
-            setTextColor(textColor)
-            buttonTintList = radioTint
-            layoutParams = RadioGroup.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-        }
-
-        val rgSortBy = RadioGroup(context).apply {
-            orientation = RadioGroup.HORIZONTAL
-            layoutParams = LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-            ).apply { topMargin = dp(8) }
-            addView(rbTitle)
-            addView(rbDate)
-        }
-
-        val btnDone = Button(context).apply {
-            text = "DONE"
-            textSize = 15f
-            setTextColor(Color.WHITE)
-            setTypeface(typeface, Typeface.BOLD)
-            isAllCaps = true
-            background = GradientDrawable().apply {
-                setColor(primaryColor)
-                cornerRadius = dp(16).toFloat()
-            }
-            layoutParams = LinearLayout.LayoutParams(dp(160), dp(48)).apply {
-                gravity = Gravity.CENTER_HORIZONTAL
-                topMargin = dp(28)
-            }
-        }
-
-        rootLayout.addView(tvSortOrder)
-        rootLayout.addView(rgSortOrder)
-        rootLayout.addView(tvSortBy)
-        rootLayout.addView(rgSortBy)
-        rootLayout.addView(btnDone)
-
-        if (this.sortAscending) {
-            rbAscending.isChecked = true
-        } else {
-            rbDescending.isChecked = true
-        }
-
-        if (this.sortField == SortField.TITLE) {
-            rbTitle.isChecked = true
-        } else {
-            rbDate.isChecked = true
-        }
-
-        val dialog = AlertDialog.Builder(context)
-            .setView(rootLayout)
-            .create()
-        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-
-        btnDone.setOnClickListener {
-            this.sortAscending = (rgSortOrder.checkedRadioButtonId == rbAscending.id)
-            this.sortField = if (rgSortBy.checkedRadioButtonId == rbTitle.id) {
-                SortField.TITLE
+            // 回显当前排序状态
+            if (this.sortAscending) {
+                rgSortOrder.check(R.id.rbAscending)
             } else {
-                SortField.DATE
+                rgSortOrder.check(R.id.rbDescending)
             }
-            this.refreshList()
-            dialog.dismiss()
-        }
 
-        dialog.show()
+            if (this.sortField == SortField.TITLE) {
+                rgSortBy.check(R.id.rbTitle)
+            } else {
+                rgSortBy.check(R.id.rbDate)
+            }
+
+            btnDone.setOnSingleClickListener {
+                this.sortAscending = (rgSortOrder.checkedRadioButtonId == R.id.rbAscending)
+                this.sortField = if (rgSortBy.checkedRadioButtonId == R.id.rbTitle) {
+                    SortField.TITLE
+                } else {
+                    SortField.DATE
+                }
+                this.refreshList()
+                dialog.dismiss()
+            }
+        }
     }
 
     private fun updateTabStyles(tabNewWord: TextView, tabCompletedWord: TextView) {

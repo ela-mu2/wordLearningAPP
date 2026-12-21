@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- PJ -->
 <resources>
     <!-- 主色调：清新天蓝色 (Dark Theme) -->
     <color name="sky_blue_primary">#2196F3</color>

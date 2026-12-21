@@ -1,5 +1,5 @@
 package com.example.wordlearning.ui.list
-
+// PC
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup

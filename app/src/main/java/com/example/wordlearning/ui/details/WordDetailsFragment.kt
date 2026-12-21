@@ -1,5 +1,5 @@
 package com.example.wordlearning.ui.details
-
+// SM
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -7,12 +7,12 @@ import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.example.wordlearning.R
 import com.example.wordlearning.data.WordRepository
+import com.example.wordlearning.utils.showConfirmDialog
 
 class WordDetailsFragment : Fragment() {
 
@@ -102,36 +102,31 @@ class WordDetailsFragment : Fragment() {
             "Word moved to Completed"
         }
 
-        AlertDialog.Builder(requireContext())
-            .setTitle(title)
-            .setMessage(message)
-            .setPositiveButton("Yes") { _, _ ->
-                this.repository.toggleWordStatus(this.currentWordId)
-                Toast.makeText(
-                    requireContext(),
-                    toastMessage,
-                    Toast.LENGTH_SHORT
-                ).show()
-                findNavController().navigateUp()
-            }
-            .setNegativeButton("No", null)
-            .show()
+        showConfirmDialog(
+            title = title,
+            message = message,
+            positiveText = "Yes",
+            negativeText = "No"
+        ) {
+            this.repository.toggleWordStatus(this.currentWordId)
+            Toast.makeText(
+                requireContext(),
+                toastMessage,
+                Toast.LENGTH_SHORT
+            ).show()
+            findNavController().navigateUp()
+        }
     }
 
     private fun showDeleteConfirmation() {
-        AlertDialog.Builder(requireContext())
-            .setTitle("Confirm Delete")
-            .setMessage("Are you sure you want to delete this word?")
-            .setPositiveButton("Delete") { _, _ ->
-                this.repository.deleteWord(this.currentWordId)
-                Toast.makeText(
-                    requireContext(),
-                    "Word deleted successfully",
-                    Toast.LENGTH_SHORT
-                ).show()
-                findNavController().navigateUp()
-            }
-            .setNegativeButton("Cancel", null)
-            .show()
+        showConfirmDialog(
+            title = "Confirm Delete",
+            message = "Are you sure you want to delete this word?",
+            positiveText = "Delete"
+        ) {
+            this.repository.deleteWord(this.currentWordId)
+            Toast.makeText(requireContext(), "Word deleted successfully", Toast.LENGTH_SHORT).show()
+            findNavController().navigateUp()
+        }
     }
 }
