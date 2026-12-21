@@ -104,12 +104,16 @@ class WordListFragment : Fragment() {
         }
 
         // 4. 点击 + Add New -> Navigation 跳转到 AddEditWordFragment（新增模式传 -1）
+
         btnAddNew.setOnClickListener {
+            showCompleted = false
+
             findNavController().navigate(
                 R.id.addEditWordFragment,
                 bundleOf("wordId" to -1)
             )
         }
+
 
         updateTabStyles(tabNewWord, tabCompletedWord)
         refreshList()
@@ -173,25 +177,37 @@ class WordListFragment : Fragment() {
         tabCompletedWord.setTextColor(if (showCompleted) activeColor else inactiveColor)
     }
 
+
     private fun refreshList() {
-        // 直接调用 WordRepository.getWords(...) 读取 Room 数据
+        // 从 Room Database 读取单词
         val rawWords = repository.getWords(
             isCompleted = showCompleted,
             keyword = searchQuery,
             isAscending = sortAscending
         )
 
-        // WordDao 默认已按 title 排序；若用户选了按日期排序，则按 createdAt 重新排列
+        // 根据用户选择排序
         val sortedWords = when {
-            sortField == SortField.DATE && sortAscending -> rawWords.sortedBy { it.createdAt }
-            sortField == SortField.DATE && !sortAscending -> rawWords.sortedByDescending { it.createdAt }
+            sortField == SortField.DATE && sortAscending ->
+                rawWords.sortedBy { it.createdAt }
+
+            sortField == SortField.DATE && !sortAscending ->
+                rawWords.sortedByDescending { it.createdAt }
+
             else -> rawWords
         }
 
+        // 直接把 WordEntity 交给 Adapter
         adapter.submitList(sortedWords)
 
+        // 判断列表是否为空
         val isEmpty = sortedWords.isEmpty()
-        layoutEmptyState.visibility = if (isEmpty) View.VISIBLE else View.GONE
-        rvWords.visibility = if (isEmpty) View.GONE else View.VISIBLE
+
+        layoutEmptyState.visibility =
+            if (isEmpty) View.VISIBLE else View.GONE
+
+        rvWords.visibility =
+            if (isEmpty) View.GONE else View.VISIBLE
     }
+
 }
