@@ -85,6 +85,9 @@ class WordDetailsFragment : Fragment() {
             view.findViewById<TextView>(R.id.detailsText).text =
                 word.details
 
+            view.findViewById<TextView>(R.id.doneButton).text =
+                if (word.isCompleted) "Undone" else "Done"
+
         } else {
             Toast.makeText(
                 requireContext(),
@@ -96,19 +99,33 @@ class WordDetailsFragment : Fragment() {
         }
     }
 
-    // Show confirmation before marking word as completed
+    // Show confirmation before toggling word status (Done / Undone)
     private fun showDoneConfirmation() {
+        val word = repository.getWordById(currentWordId) ?: return
+        val isCompleted = word.isCompleted
+
+        val title = if (isCompleted) "Mark as Undone" else "Mark as Completed"
+        val message = if (isCompleted) {
+            "Are you sure you want to mark this word as undone?"
+        } else {
+            "Are you sure you want to mark this word as completed?"
+        }
+        val toastMessage = if (isCompleted) {
+            "Word moved to New Words"
+        } else {
+            "Word moved to Completed"
+        }
 
         AlertDialog.Builder(requireContext())
-            .setTitle("Mark as Completed")
-            .setMessage("Are you sure you want to mark this word as completed?")
+            .setTitle(title)
+            .setMessage(message)
             .setPositiveButton("Yes") { _, _ ->
 
                 repository.toggleWordStatus(currentWordId)
 
                 Toast.makeText(
                     requireContext(),
-                    "Word moved to Completed",
+                    toastMessage,
                     Toast.LENGTH_SHORT
                 ).show()
 
