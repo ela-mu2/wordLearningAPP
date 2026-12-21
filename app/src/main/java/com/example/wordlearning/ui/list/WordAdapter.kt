@@ -9,19 +9,14 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.wordlearning.R
+import com.example.wordlearning.data.WordEntity
 
-data class WordItem(
-    val id: Long,
-    val title: String,
-    val definition: String,
-    val isCompleted: Boolean = false
-)
 /**
- * 单词列表 RecyclerView 适配器（占位存根，由 PC 负责具体实现）
+ * 单词列表 RecyclerView 适配器（已同步 WordEntity）
  */
 class WordAdapter(
-    private val onItemClick: (WordItem) -> Unit
-) : ListAdapter<WordItem, WordAdapter.WordViewHolder>(WordDiffCallback()) {
+    private val onItemClick: (WordEntity) -> Unit
+) : ListAdapter<WordEntity, WordAdapter.WordViewHolder>(WordDiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): WordViewHolder {
         val view = LayoutInflater.from(parent.context)
@@ -35,25 +30,25 @@ class WordAdapter(
 
     class WordViewHolder(
         itemView: View,
-        private val onItemClick: (WordItem) -> Unit
+        private val onItemClick: (WordEntity) -> Unit
     ) : RecyclerView.ViewHolder(itemView) {
 
         private val tvTitle: TextView = itemView.findViewById(R.id.tvWordTitle)
         private val tvDefinition: TextView = itemView.findViewById(R.id.tvWordDefinition)
 
-        fun bind(item: WordItem) {
+        fun bind(item: WordEntity) {
             tvTitle.text = item.title
-            tvDefinition.text = "Definition: ${item.definition}"
+            tvDefinition.text = "Meaning: ${item.meaning}"
             itemView.setOnClickListener { onItemClick(item) }
         }
     }
 
-    private class WordDiffCallback : DiffUtil.ItemCallback<WordItem>() {
-        override fun areItemsTheSame(oldItem: WordItem, newItem: WordItem): Boolean {
+    private class WordDiffCallback : DiffUtil.ItemCallback<WordEntity>() {
+        override fun areItemsTheSame(oldItem: WordEntity, newItem: WordEntity): Boolean {
             return oldItem.id == newItem.id
         }
 
-        override fun areContentsTheSame(oldItem: WordItem, newItem: WordItem): Boolean {
+        override fun areContentsTheSame(oldItem: WordEntity, newItem: WordEntity): Boolean {
             return oldItem == newItem
         }
     }
