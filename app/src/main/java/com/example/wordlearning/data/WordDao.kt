@@ -8,7 +8,7 @@ import androidx.room.Query
 import androidx.room.Update
 
 /**
- * 单词数据访问接口 (Room DAO) - PJ
+ * 单词数据访问接口 (Room DAO)
  */
 @Dao
 interface WordDao {
@@ -37,6 +37,12 @@ interface WordDao {
      */
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertWord(word: WordEntity): Long
+
+    /**
+     * 批量插入单词（用于预置数据，避免重复）
+     */
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun insertWords(words: List<WordEntity>): List<Long>
 
     /**
      * 更新已有单词

@@ -1,12 +1,13 @@
 package com.example.wordlearning.ui.details
 
-import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
@@ -36,80 +37,57 @@ class WordDetailsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        currentWordId = args.wordId
+        this.currentWordId = this.args.wordId
+        this.repository = WordRepository.getInstance(requireContext())
 
-        repository = WordRepository.getInstance(requireContext())
-
-        // Load and display word data
-        loadWordDetails(view)
-
-        // Done button
-        view.findViewById<View>(R.id.doneButton).setOnClickListener {
-            showDoneConfirmation()
+        view.findViewById<ImageButton>(R.id.btnBack)?.setOnClickListener {
+            findNavController().navigateUp()
         }
 
-        // Update button
-        view.findViewById<View>(R.id.updateButton).setOnClickListener {
-            val bundle = Bundle().apply {
-                putInt("wordId", currentWordId)
-            }
+        this.loadWordDetails(view)
 
+        view.findViewById<View>(R.id.doneButton).setOnClickListener {
+            this.showDoneConfirmation()
+        }
+
+        view.findViewById<View>(R.id.updateButton).setOnClickListener {
             findNavController().navigate(
-                R.id.action_wordDetailsFragment_to_addEditWordFragment,
-                bundle
+                WordDetailsFragmentDirections.actionWordDetailsFragmentToAddEditWordFragment(this.currentWordId)
             )
         }
 
-        // Delete button
         view.findViewById<View>(R.id.deleteButton).setOnClickListener {
-            showDeleteConfirmation()
+            this.showDeleteConfirmation()
         }
     }
 
     override fun onResume() {
         super.onResume()
-
-        view?.let { currentView ->
-            loadWordDetails(currentView)
+        this.view?.let { currentView ->
+            this.loadWordDetails(currentView)
         }
     }
 
-    // Get word data from Repository and display it
     private fun loadWordDetails(view: View) {
-
-        val word = repository.getWordById(currentWordId)
-
+        val word = this.repository.getWordById(this.currentWordId)
         if (word != null) {
-
-            view.findViewById<TextView>(R.id.wordTitleText).text =
-                word.title
-
-            view.findViewById<TextView>(R.id.meaningText).text =
-                word.meaning
-
-            view.findViewById<TextView>(R.id.synonymsText).text =
-                word.synonyms
-
-            view.findViewById<TextView>(R.id.detailsText).text =
-                word.details
-
-            view.findViewById<TextView>(R.id.doneButton).text =
-                if (word.isCompleted) "Undone" else "Done"
-
+            view.findViewById<TextView>(R.id.wordTitleText).text = word.title
+            view.findViewById<TextView>(R.id.meaningText).text = word.meaning
+            view.findViewById<TextView>(R.id.synonymsText).text = if (word.synonyms.isNotBlank()) word.synonyms else "None"
+            view.findViewById<TextView>(R.id.detailsText).text = if (word.details.isNotBlank()) word.details else "None"
+            view.findViewById<TextView>(R.id.doneButton).text = if (word.isCompleted) "Undone" else "Done"
         } else {
             Toast.makeText(
                 requireContext(),
                 "Word not found",
                 Toast.LENGTH_SHORT
             ).show()
-
             findNavController().navigateUp()
         }
     }
 
-    // Show confirmation before toggling word status (Done / Undone)
     private fun showDoneConfirmation() {
-        val word = repository.getWordById(currentWordId) ?: return
+        val word = this.repository.getWordById(this.currentWordId) ?: return
         val isCompleted = word.isCompleted
 
         val title = if (isCompleted) "Mark as Undone" else "Mark as Completed"
@@ -128,37 +106,29 @@ class WordDetailsFragment : Fragment() {
             .setTitle(title)
             .setMessage(message)
             .setPositiveButton("Yes") { _, _ ->
-
-                repository.toggleWordStatus(currentWordId)
-
+                this.repository.toggleWordStatus(this.currentWordId)
                 Toast.makeText(
                     requireContext(),
                     toastMessage,
                     Toast.LENGTH_SHORT
                 ).show()
-
                 findNavController().navigateUp()
             }
             .setNegativeButton("No", null)
             .show()
     }
 
-    // Show confirmation before deleting word
     private fun showDeleteConfirmation() {
-
         AlertDialog.Builder(requireContext())
             .setTitle("Confirm Delete")
             .setMessage("Are you sure you want to delete this word?")
             .setPositiveButton("Delete") { _, _ ->
-
-                repository.deleteWord(currentWordId)
-
+                this.repository.deleteWord(this.currentWordId)
                 Toast.makeText(
                     requireContext(),
                     "Word deleted successfully",
                     Toast.LENGTH_SHORT
                 ).show()
-
                 findNavController().navigateUp()
             }
             .setNegativeButton("Cancel", null)

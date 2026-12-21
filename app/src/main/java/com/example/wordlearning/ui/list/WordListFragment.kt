@@ -1,4 +1,3 @@
-// 负责人：PC & Sky
 package com.example.wordlearning.ui.list
 
 import android.content.res.ColorStateList
@@ -20,8 +19,9 @@ import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.core.os.bundleOf
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -38,7 +38,7 @@ enum class SortField {
 }
 
 /**
- * 单词主列表 Fragment（已同步 WordRepository / Room + 自定义圆角排序弹窗）
+ * 单词主列表 Fragment
  */
 class WordListFragment : Fragment() {
 
@@ -46,6 +46,7 @@ class WordListFragment : Fragment() {
     private lateinit var repository: WordRepository
     private lateinit var rvWords: RecyclerView
     private lateinit var layoutEmptyState: LinearLayout
+    private lateinit var tvEmptyMessage: TextView
 
     private var showCompleted: Boolean = false
     private var searchQuery: String = ""
@@ -63,75 +64,73 @@ class WordListFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // 1. 初始化真实的 Room Repository
-        repository = WordRepository.getInstance(requireContext())
+        this.repository = WordRepository.getInstance(requireContext())
 
         val etSearch = view.findViewById<EditText>(R.id.etSearch)
         val btnSort = view.findViewById<ImageButton>(R.id.btnSort)
-        rvWords = view.findViewById(R.id.rvWords)
-        layoutEmptyState = view.findViewById(R.id.layoutEmptyState)
+        this.rvWords = view.findViewById(R.id.rvWords)
+        this.layoutEmptyState = view.findViewById(R.id.layoutEmptyState)
+        this.tvEmptyMessage = view.findViewById(R.id.tvEmptyMessage)
         val btnAddNew = view.findViewById<Button>(R.id.btnAddNew)
         val tabNewWord = view.findViewById<TextView>(R.id.tabNewWord)
         val tabCompletedWord = view.findViewById<TextView>(R.id.tabCompletedWord)
 
-        // 2. 点击词条 -> Navigation 跳转到 WordDetailsFragment 并传递 wordId (Int)
-        adapter = WordAdapter { clickedWord ->
-            findNavController().navigate(
-                R.id.wordDetailsFragment,
-                bundleOf("wordId" to clickedWord.id)
-            )
-        }
+        this.adapter = WordAdapter(
+            onItemClick = { clickedWord ->
+                findNavController().navigate(
+                    WordListFragmentDirections.actionWordListFragmentToWordDetailsFragment(clickedWord.id)
+                )
+            },
+            onDoneClick = { clickedWord ->
+                val newStatus = this.repository.toggleWordStatus(clickedWord.id)
+                val msg = if (newStatus) "Marked as completed" else "Moved back to new words"
+                Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+                this.refreshList()
+            }
+        )
 
-        rvWords.layoutManager = LinearLayoutManager(requireContext())
-        rvWords.adapter = adapter
+        this.rvWords.layoutManager = LinearLayoutManager(requireContext())
+        this.rvWords.adapter = this.adapter
 
         etSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                searchQuery = s?.toString()?.trim().orEmpty()
-                refreshList()
+                this@WordListFragment.searchQuery = s?.toString()?.trim().orEmpty()
+                this@WordListFragment.refreshList()
             }
             override fun afterTextChanged(s: Editable?) = Unit
         })
 
-        // 3. 点击排序按钮 -> 弹出自定义圆角 Dialog（无需额外 XML）
         btnSort.setOnClickListener {
-            showSortDialog()
+            this.showSortDialog()
         }
 
         tabNewWord.setOnClickListener {
-            showCompleted = false
-            updateTabStyles(tabNewWord, tabCompletedWord)
-            refreshList()
+            this.showCompleted = false
+            this.updateTabStyles(tabNewWord, tabCompletedWord)
+            this.refreshList()
         }
 
         tabCompletedWord.setOnClickListener {
-            showCompleted = true
-            updateTabStyles(tabNewWord, tabCompletedWord)
-            refreshList()
+            this.showCompleted = true
+            this.updateTabStyles(tabNewWord, tabCompletedWord)
+            this.refreshList()
         }
 
-        // 4. 点击 + Add New -> Navigation 跳转到 AddEditWordFragment（新增模式传 -1）
-
         btnAddNew.setOnClickListener {
-            showCompleted = false
-
             findNavController().navigate(
-                R.id.addEditWordFragment,
-                bundleOf("wordId" to -1)
+                WordListFragmentDirections.actionWordListFragmentToAddEditWordFragment(-1)
             )
         }
 
-
-        updateTabStyles(tabNewWord, tabCompletedWord)
-        refreshList()
+        this.updateTabStyles(tabNewWord, tabCompletedWord)
+        this.refreshList()
     }
 
     override fun onResume() {
         super.onResume()
-        // 从新增/编辑/详情页返回时自动重新读取数据库刷新列表
         if (::repository.isInitialized && ::rvWords.isInitialized) {
-            refreshList()
+            this.refreshList()
         }
     }
 
@@ -140,21 +139,20 @@ class WordListFragment : Fragment() {
         val density = resources.displayMetrics.density
         fun dp(value: Int): Int = (value * density).toInt()
 
-        val blueColor = Color.parseColor("#2196F3")
-        val textColor = Color.parseColor("#333333")
-        val radioTint = ColorStateList.valueOf(blueColor)
+        val primaryColor = ContextCompat.getColor(context, R.color.sky_blue_primary)
+        val textColor = ContextCompat.getColor(context, R.color.text_primary)
+        val cardBgColor = ContextCompat.getColor(context, R.color.surface_white)
+        val radioTint = ColorStateList.valueOf(primaryColor)
 
-        // 白色圆角卡片根布局
         val rootLayout = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(24), dp(24), dp(24), dp(24))
             background = GradientDrawable().apply {
-                setColor(Color.WHITE)
+                setColor(cardBgColor)
                 cornerRadius = dp(16).toFloat()
             }
         }
 
-        // Sort order 标题 + 横向单选组
         val tvSortOrder = TextView(context).apply {
             text = "Sort order"
             textSize = 16f
@@ -190,7 +188,6 @@ class WordListFragment : Fragment() {
             addView(rbDescending)
         }
 
-        // Sort by 标题 + 横向单选组
         val tvSortBy = TextView(context).apply {
             text = "Sort by"
             textSize = 16f
@@ -230,7 +227,6 @@ class WordListFragment : Fragment() {
             addView(rbDate)
         }
 
-        // 底部居中蓝色圆角 DONE 按钮
         val btnDone = Button(context).apply {
             text = "DONE"
             textSize = 15f
@@ -238,7 +234,7 @@ class WordListFragment : Fragment() {
             setTypeface(typeface, Typeface.BOLD)
             isAllCaps = true
             background = GradientDrawable().apply {
-                setColor(blueColor)
+                setColor(primaryColor)
                 cornerRadius = dp(16).toFloat()
             }
             layoutParams = LinearLayout.LayoutParams(dp(160), dp(48)).apply {
@@ -253,9 +249,17 @@ class WordListFragment : Fragment() {
         rootLayout.addView(rgSortBy)
         rootLayout.addView(btnDone)
 
-        // 回显当前选中的状态
-        if (sortAscending) rbAscending.isChecked = true else rbDescending.isChecked = true
-        if (sortField == SortField.TITLE) rbTitle.isChecked = true else rbDate.isChecked = true
+        if (this.sortAscending) {
+            rbAscending.isChecked = true
+        } else {
+            rbDescending.isChecked = true
+        }
+
+        if (this.sortField == SortField.TITLE) {
+            rbTitle.isChecked = true
+        } else {
+            rbDate.isChecked = true
+        }
 
         val dialog = AlertDialog.Builder(context)
             .setView(rootLayout)
@@ -263,13 +267,13 @@ class WordListFragment : Fragment() {
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
 
         btnDone.setOnClickListener {
-            sortAscending = rgSortOrder.checkedRadioButtonId == rbAscending.id
-            sortField = if (rgSortBy.checkedRadioButtonId == rbTitle.id) {
+            this.sortAscending = (rgSortOrder.checkedRadioButtonId == rbAscending.id)
+            this.sortField = if (rgSortBy.checkedRadioButtonId == rbTitle.id) {
                 SortField.TITLE
             } else {
                 SortField.DATE
             }
-            refreshList()
+            this.refreshList()
             dialog.dismiss()
         }
 
@@ -277,43 +281,46 @@ class WordListFragment : Fragment() {
     }
 
     private fun updateTabStyles(tabNewWord: TextView, tabCompletedWord: TextView) {
-        val activeColor = 0xFF1E88E5.toInt()
-        val inactiveColor = 0xFF8E96A4.toInt()
-        tabNewWord.setTextColor(if (!showCompleted) activeColor else inactiveColor)
-        tabCompletedWord.setTextColor(if (showCompleted) activeColor else inactiveColor)
+        val activeColor = ContextCompat.getColor(requireContext(), R.color.sky_blue_primary)
+        val inactiveColor = ContextCompat.getColor(requireContext(), R.color.tab_inactive)
+        tabNewWord.setTextColor(if (!this.showCompleted) activeColor else inactiveColor)
+        tabCompletedWord.setTextColor(if (this.showCompleted) activeColor else inactiveColor)
     }
-
 
     private fun refreshList() {
-        // 从 Room Database 读取单词
-        val rawWords = repository.getWords(
-            isCompleted = showCompleted,
-            keyword = searchQuery,
-            isAscending = sortAscending
+        val rawWords = this.repository.getWords(
+            isCompleted = this.showCompleted,
+            keyword = this.searchQuery,
+            isAscending = this.sortAscending
         )
 
-        // 根据用户选择排序
-        val sortedWords = when {
-            sortField == SortField.DATE && sortAscending ->
+        val sortedWords = when (this.sortField) {
+            SortField.TITLE -> if (this.sortAscending) {
+                rawWords.sortedBy { it.title.lowercase() }
+            } else {
+                rawWords.sortedByDescending { it.title.lowercase() }
+            }
+            SortField.DATE -> if (this.sortAscending) {
                 rawWords.sortedBy { it.createdAt }
-
-            sortField == SortField.DATE && !sortAscending ->
+            } else {
                 rawWords.sortedByDescending { it.createdAt }
-
-            else -> rawWords
+            }
         }
 
-        // 直接把 WordEntity 交给 Adapter
-        adapter.submitList(sortedWords)
+        this.adapter.submitList(sortedWords)
 
-        // 判断列表是否为空
         val isEmpty = sortedWords.isEmpty()
-
-        layoutEmptyState.visibility =
-            if (isEmpty) View.VISIBLE else View.GONE
-
-        rvWords.visibility =
-            if (isEmpty) View.GONE else View.VISIBLE
+        if (isEmpty) {
+            this.tvEmptyMessage.text = if (this.showCompleted) {
+                "No completed words yet"
+            } else {
+                "No new words yet"
+            }
+            this.layoutEmptyState.visibility = View.VISIBLE
+            this.rvWords.visibility = View.GONE
+        } else {
+            this.layoutEmptyState.visibility = View.GONE
+            this.rvWords.visibility = View.VISIBLE
+        }
     }
-
 }
