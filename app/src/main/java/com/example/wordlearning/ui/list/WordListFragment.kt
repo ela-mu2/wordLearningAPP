@@ -19,7 +19,6 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.wordlearning.R
-import androidx.navigation.fragment.findNavController
 import com.example.wordlearning.data.WordRepository
 
 /**
@@ -107,7 +106,6 @@ class WordListFragment : Fragment() {
         // 4. 点击 + Add New -> Navigation 跳转到 AddEditWordFragment（新增模式传 -1）
         btnAddNew.setOnClickListener {
             findNavController().navigate(
-                R.id.action_wordListFragment_to_addEditWordFragment
                 R.id.addEditWordFragment,
                 bundleOf("wordId" to -1)
             )
@@ -127,10 +125,10 @@ class WordListFragment : Fragment() {
 
     private fun showSortDialog() {
         val options = arrayOf(
-            "Title (A - Z 升序)",
-            "Title (Z - A 降序)",
-            "Date (旧到新 升序)",
-            "Date (新到旧 降序)"
+            "Title (A - Z Ascending)",
+            "Title (Z - A Descending)",
+            "Date (Oldest to Newest Ascending)",
+            "Date (Newest to Oldest Descending)"
         )
 
         val currentSelection = when {
